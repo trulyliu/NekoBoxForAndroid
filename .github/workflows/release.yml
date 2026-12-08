@@ -95,6 +95,7 @@ jobs:
           if [ -n "$KEYSTORE_BASE64" ]; then
             echo "$KEYSTORE_BASE64" | base64 -d > release.keystore
           fi
+      - name: Gradle Build
         env:
           BUILD_PLUGIN: none
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
