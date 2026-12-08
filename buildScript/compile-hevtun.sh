@@ -55,7 +55,7 @@ if [ ! -e jni/hev-socks5-tunnel ]; then
     echo 'include $(call all-subdir-makefiles)' > jni/Android.mk
 fi
 
-"$ANDROID_NDK_HOME/ndk-build" \
+"$ANDROID_NDK_HOME/ndk-build" -j"$(nproc 2>/dev/null || echo 4)" \
     NDK_PROJECT_PATH=. \
     APP_BUILD_SCRIPT=jni/Android.mk \
     "APP_ABI=$ABIS" \
